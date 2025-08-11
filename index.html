@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>NeuroTouch — Neurorehabilitación Cognitivo-Motora</title>
+
+  <!-- PWA meta -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>NeuroTouch: Entrenamiento Cognitivo-Motor para la Neurorehabilitación</h1>
+  <p>Herramienta interactiva diseñada para potenciar la coordinación, la velocidad de reacción y el control motor en personas con trastornos neurológicos, optimizada para uso táctil en iPhone.</p>
+</header>
+
+<main>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="alt" role="tab" aria-selected="true" type="button">Tapping Alternado</button>
+    <button class="tab" data-tab="rt" role="tab" type="button">Tiempo de Reacción</button>
+    <button class="tab" data-tab="burst" role="tab" type="button">Tapping por Tiempo</button>
+    <button class="tab" data-tab="sr" role="tab" type="button">Estímulo–Respuesta</button>
+    <button class="tab" data-tab="metro" role="tab" type="button">Metrónomo</button>
+  </nav>
+
+  <section id="alt" class="panel active">
+    <div class="card">
+      <h2>Tapping alternado (L–R)</h2>
+      <p class="hint">Toque alternando izquierda/derecha durante 30s. Evite repetir el mismo lado.</p>
+      <div class="tap-arena">
+        <button class="target left" id="altL" type="button">L</button>
+        <button class="target right" id="altR" type="button">R</button>
+      </div>
+      <div class="status">
+        <div><strong>Aciertos:</strong> <span id="altHits">0</span></div>
+        <div><strong>Errores:</strong> <span id="altErr">0</span></div>
+        <div><strong>Secuencia:</strong> <span id="altExp">L</span></div>
+        <div><strong>Tiempo:</strong> <span id="altTime">30.0</span>s</div>
+      </div>
+      <div class="btn-row">
+        <button id="altStart" class="btn primary" type="button">Iniciar 30s</button>
+        <button id="altStop" class="btn danger" type="button" disabled>Detener</button>
+        <button id="altReset" class="btn ghost" type="button">Reiniciar</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="rt" class="panel">
+    <div class="card">
+      <h2>Tiempo de reacción</h2>
+      <div class="rt-arena" id="rtArena"><div id="rtCue" class="rt-cue">PREPÁRESE…</div></div>
+      <div class="status">
+        <div><strong>Último:</strong> <span id="rtLast">—</span> ms</div>
+        <div><strong>Promedio:</strong> <span id="rtAvg">—</span> ms</div>
+        <div><strong>N:</strong> <span id="rtN">0</span></div>
+      </div>
+      <div class="btn-row">
+        <button id="rtGo" class="btn primary" type="button">Comenzar</button>
+        <button id="rtReset" class="btn ghost" type="button">Reiniciar</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="burst" class="panel">
+    <div class="card">
+      <h2>Tapping por tiempo</h2>
+      <p class="hint">Toque el botón central tantas veces como pueda en el tiempo definido.</p>
+      <div class="center">
+        <button id="burstBtn" class="big-btn" type="button">TOCAR</button>
+      </div>
+      <div class="status">
+        <div><strong>Toques:</strong> <span id="burstCnt">0</span></div>
+        <div><strong>Tiempo:</strong> <span id="burstTime">10</span>s</div>
+      </div>
+      <div class="btn-row">
+        <button id="burstStart" class="btn primary" type="button">Iniciar</button>
+        <button id="burstStop" class="btn danger" type="button" disabled>Detener</button>
+        <label>Duración <input id="burstDur" type="number" min="5" step="5" value="10"></label>
+      </div>
+    </div>
+  </section>
+
+  <section id="sr" class="panel">
+    <div class="card">
+      <h2>Estímulo–Respuesta</h2>
+      <p class="hint">Toque el color indicado. Aumenta la exigencia de atención y control inhibitorio.</p>
+      <div class="grid2">
+        <div class="sr-stim">
+          <div id="srLabel" class="rt-cue">ROJO</div>
+        </div>
+        <div class="sr-controls">
+          <label>Modo
+            <select id="srMode">
+              <option value="simple">Simple (un objetivo)</option>
+              <option value="stroop">Stroop (texto vs color)</option>
+            </select>
+          </label>
+          <label>Intervalo (ms) <input id="srIv" type="number" min="600" step="100" value="1200"></label>
+          <label>Duración (s) <input id="srDur" type="number" min="10" step="5" value="60"></label>
+        </div>
+      </div>
+      <div class="tap-arena sr-arena">
+        <button class="target" data-color="ROJO" id="srR" type="button">ROJO</button>
+        <button class="target" data-color="VERDE" id="srG" type="button">VERDE</button>
+        <button class="target" data-color="AZUL" id="srB" type="button">AZUL</button>
+        <button class="target" data-color="AMARILLO" id="srY" type="button">AMARILLO</button>
+      </div>
+      <div class="status">
+        <div><strong>Aciertos:</strong> <span id="srHits">0</span></div>
+        <div><strong>Errores:</strong> <span id="srErr">0</span></div>
+        <div><strong>Tiempo:</strong> <span id="srTime">60</span>s</div>
+      </div>
+      <div class="btn-row">
+        <button id="srStart" class="btn primary" type="button">Iniciar</button>
+        <button id="srStop" class="btn danger" type="button" disabled>Detener</button>
+        <button id="srReset" class="btn ghost" type="button">Reiniciar</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="metro" class="panel">
+    <div class="card">
+      <h2>Metrónomo</h2>
+      <div class="controls">
+        <label>BPM <input type="range" id="bpm" min="20" max="200" value="60"></label><span id="bpmVal">60</span>
+      </div>
+      <div class="btn-row">
+        <button id="mStart" class="btn primary" type="button">Iniciar</button>
+        <button id="mStop" class="btn danger" type="button" disabled>Detener</button>
+      </div>
+      <div class="flash" id="flash"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="actions">
+    <button id="installBtn" class="btn install" type="button">Habilitar modo offline</button>
+    <button id="btnExport" class="btn ghost" type="button">Exportar CSV de sesión</button>
+  </div>
+  <span class="footnote">Desarrollado por Italo Campos · NeuroTouch Core v2 · Inspirado en la práctica clínica y la innovación tecnológica.</span>
+</footer>
+
+<audio id="tone" preload="auto"><source src="tones/beep.wav" type="audio/wav"></audio>
+
+<script src="app.js"></script>
+<script>
+document.getElementById('installBtn').addEventListener('click', async () => {
+  if('serviceWorker' in navigator){
+    try{
+      await navigator.serviceWorker.register('./sw.js');
+      alert('Modo offline habilitado. Si actualizas la app más adelante, abre con ?v=update para forzar la nueva versión.');
+    }catch(e){
+      alert('No se pudo habilitar offline: '+e);
+    }
+  } else {
+    alert('Este dispositivo no soporta Service Workers.');
+  }
+});
+</script>
+</body>
+</html>
